@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shagzodamga 💖</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(180deg, #ffb6c1, #ff69b4, #ff1493);
+            font-family: 'Segoe Script', cursive;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            max-width: 90%;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px #fff, 0 0 30px #ff69b4;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff66b2;
+        }
+
+        /* Yurak markaziy animatsiya */
+        .heart-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 180px;
+            height: 160px;
+            background: #ff2a6d;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            animation: pulse 2s infinite;
+            z-index: 1;
+        }
+
+        .heart-center::before,
+        .heart-center::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 160px;
+            background: #ff2a6d;
+            border-radius: 50%;
+        }
+
+        .heart-center::before {
+            top: -90px;
+            left: 0;
+        }
+
+        .heart-center::after {
+            left: 90px;
+            top: 0;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(-45deg);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.1) rotate(-45deg);
+            }
+        }
+
+        /* Ekranga bosilganda tushadigan yurakchalar */
+        .heart-fall {
+            position: fixed;
+            font-size: 24px;
+            color: #fff;
+            text-shadow: 0 0 10px #ff66b2;
+            animation: fall 3.5s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) scale(0.8);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="heart-center"></div>
+
+    <div class="content">
+        <h1>💖 Shagzodamga 💖</h1>
+        <p>
+            Allohga qasamki seni chin dildan sevaman. <br>
+            Seni sevgi bilan yuragimga qabul qildim. <br>
+            Ko‘zlaring men uchun xazinadir, sen mening borligim, quvonchim, hamrohim, quvvatim, ko‘zim san. <br>
+            Vallohi, Alam, seni chin dildan sevdim. <br>
+            U dunyodayam sen bilan birga bo‘lishni xohlayman. <br>
+            Sen men uchun nafaqat orzu, balki abadiy orzumsan. <br>
+            Eng samimiy duolarim javobisan. <br>
+            Alloh guvoh, men sevgimni pok saqlayman. <br>
+            Seni hech qachon tashlab ketmayman. <br>
+            Qachon urushib qolsak, bu nuqta emas — bu verguldir. <br>
+            Men seni hamma narsadan ustun qo‘yaman. <br>
+            Odamlar yuz o‘girsayam, seni tanlayman. <br>
+            Sen mening baxtim, yo‘lim va kelajagimsan. <br>
+            Qo‘limdan ushla va hech qachon qo‘yib yuborma. <br>
+            Men seni bir umr sevishga va’da beraman 💖
+        </p>
+    </div>
+
+    <script>
+        // Ekranga bosilganda yurakchalar paydo bo‘lish animatsiyasi
+        document.body.addEventListener('click', function (e) {
+            for (let i = 0; i < 5; i++) { // har bosishda 5ta yurak
+                const heart = document.createElement('div');
+                heart.classList.add('heart-fall');
+                heart.style.left = (e.clientX + Math.random() * 50 - 25) + 'px';
+                heart.style.top = (e.clientY + Math.random() * 50 - 25) + 'px';
+                heart.textContent = '💖';
+                heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+                heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }
+        });
+    </script>
+
+</body>
+
+</html>
